@@ -22,8 +22,6 @@ const winEvent = () => {
 
     event.preventDefault()
     browserWindow!.hide()
-
-    if (isMac && app.dock?.isVisible()) app.dock.hide()
   })
 
   browserWindow.on('closed', () => {
@@ -220,8 +218,6 @@ export const toggleMinimize = () => {
 }
 export const showWindow = () => {
   if (!browserWindow) return
-
-  if (isMac && app.dock && !app.dock.isVisible()) void app.dock.show()
 
   if (browserWindow.isVisible()) {
     if (browserWindow.isMinimized()) browserWindow.restore()
